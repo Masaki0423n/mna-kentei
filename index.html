@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>中小M&amp;A検定 演習帳</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f5f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e141a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="M&amp;A検定">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>html,body{margin:0;padding:0}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=BIZ+UDPMincho:wght@700&amp;display=swap">
+<style>
+/* 配置の考え方：CBT の解答画面を手のひらに。1列のカードと、試験中だけ下に出る操作バー。 */
+:root {
+  --paper: #f5f7f9;
+  --surface: #ffffff;
+  --ink: #15212c;
+  --muted: #586675;
+  --line: #d6dde4;
+  --accent: #0c6b64;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f1ef;
+  --ok: #1d7a3d;
+  --ok-soft: #e4f3e8;
+  --ng: #b3261e;
+  --ng-soft: #fbe9e7;
+  --kinki: #9a1a5a;
+  --kinki-soft: #f8e6ef;
+  --warn: #9a5800;
+  --s1: #0c6b64;
+  --s2: #3a4d9e;
+  --s3: #876810;
+  --s4: #9a1a5a;
+  --font-body: "BIZ UDPGothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  --font-display: "BIZ UDPMincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+  --r: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e141a; --surface: #16202a; --ink: #e5eaef; --muted: #9eabb7; --line: #2a3642;
+    --accent: #4fb2a8; --accent-ink: #0a1918; --accent-soft: #15302d;
+    --ok: #63c585; --ok-soft: #14301f; --ng: #ff8a80; --ng-soft: #3a1714;
+    --kinki: #f290bd; --kinki-soft: #3a1527; --warn: #f0b35a;
+    --s1: #4fb2a8; --s2: #97a6f2; --s3: #d8b75f; --s4: #f290bd;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e141a; --surface: #16202a; --ink: #e5eaef; --muted: #9eabb7; --line: #2a3642;
+  --accent: #4fb2a8; --accent-ink: #0a1918; --accent-soft: #15302d;
+  --ok: #63c585; --ok-soft: #14301f; --ng: #ff8a80; --ng-soft: #3a1714;
+  --kinki: #f290bd; --kinki-soft: #3a1527; --warn: #f0b35a;
+  --s1: #4fb2a8; --s2: #97a6f2; --s3: #d8b75f; --s4: #f290bd;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.7; -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 720px; margin: 0 auto; }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: .02em; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iconbtn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; min-width: 44px; min-height: 40px; font: inherit; font-size: 15px; cursor: pointer; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1.4; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); white-space: nowrap; }
+.chip.ok { color: var(--ok); border-color: var(--ok); }
+.chip.warn { color: var(--warn); border-color: var(--warn); }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 16px; padding: 4px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
+.timer.low { background: var(--ng-soft); color: var(--ng); }
+main { padding-block: 14px 120px; }
+main .wrap { display: grid; gap: 14px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h2.sec { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin-top: 6px; }
+h3 { font-size: 16px; }
+p { margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; line-height: 1.6; }
+.big { font-size: 40px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.grow { flex: 1; min-width: 0; }
+.btn { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; min-height: 48px; padding: 10px 16px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-align: center; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.danger { border-color: var(--ng); color: var(--ng); }
+.btn.block { width: 100%; }
+.btn:disabled { opacity: .45; cursor: default; }
+.menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.menu .btn { display: grid; gap: 2px; text-align: left; font-weight: 700; padding: 12px 14px; }
+.menu .btn span { font-weight: 400; font-size: 12px; color: var(--muted); }
+.menu .btn.primary span { color: var(--accent-ink); opacity: .85; }
+.menu .wide { grid-column: 1 / -1; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.subj { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; border: 1px solid currentColor; display: inline-block; line-height: 1.5; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.subj.s1 { color: var(--s1); } .subj.s2 { color: var(--s2); } .subj.s3 { color: var(--s3); } .subj.s4 { color: var(--s4); }
+.qhead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.qno { font-weight: 700; font-variant-numeric: tabular-nums; }
+.stem { white-space: pre-wrap; overflow-wrap: anywhere; }
+.opts { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: start; text-align: left; width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 12px; font: inherit; font-size: 15px; line-height: 1.6; cursor: pointer; min-height: 48px; }
+.opt .mk { font-weight: 700; font-size: 17px; line-height: 1.4; color: var(--muted); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt[aria-pressed="true"] .mk { color: var(--accent); }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); }
+.opt.right .mk { color: var(--ok); }
+.opt.wrong { border-color: var(--ng); background: var(--ng-soft); }
+.opt.wrong .mk { color: var(--ng); }
+.opt .tag { display: block; font-size: 12px; font-weight: 700; margin-top: 4px; }
+.opt .tag.k { color: var(--kinki); }
+.opt .tag.c { color: var(--ok); }
+.verdict { font-weight: 700; font-size: 18px; }
+.verdict.ok { color: var(--ok); } .verdict.ng { color: var(--ng); }
+.kinki-note { border: 1px solid var(--kinki); background: var(--kinki-soft); color: var(--kinki); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
+.exp { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+.src { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--surface); border-top: 1px solid var(--line); padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+.bar .wrap { display: flex; gap: 8px; }
+.bar .btn { flex: 1; min-width: 0; padding: 10px 8px; }
+.grid60 { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.grid60 button { min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer; position: relative; }
+.grid60 button.done { background: var(--accent-soft); border-color: var(--accent); }
+.grid60 button.flag::after { content: ""; position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+.grid60 button.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.grid60 button.right { background: var(--ok-soft); border-color: var(--ok); }
+.grid60 button.wrong { background: var(--ng-soft); border-color: var(--ng); }
+.meter { display: grid; gap: 4px; }
+.meter .lab { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.track { position: relative; height: 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); overflow: hidden; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 999px; }
+.fill.ng { background: var(--ng); }
+.floor { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+.target { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--muted); opacity: .6; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; vertical-align: top; }
+.tbl th { color: var(--muted); font-weight: 400; font-size: 12px; white-space: nowrap; }
+.tbl.num td:not(:first-child) { white-space: nowrap; }
+.scroll { overflow-x: auto; }
+.status { font-weight: 700; padding: 4px 10px; border-radius: 8px; display: inline-block; }
+.status.pass { background: var(--ok-soft); color: var(--ok); }
+.status.edge { background: var(--accent-soft); color: var(--warn); }
+.status.fail { background: var(--ng-soft); color: var(--ng); }
+details.qa { border-top: 1px solid var(--line); padding-top: 8px; }
+details.qa summary { cursor: pointer; list-style: none; display: flex; gap: 8px; align-items: baseline; font-size: 15px; }
+details.qa summary::-webkit-details-marker { display: none; }
+.mark-ok { color: var(--ok); font-weight: 700; } .mark-ng { color: var(--ng); font-weight: 700; }
+.ecard { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--surface); }
+.ecard .no { font-weight: 700; color: var(--s4); font-variant-numeric: tabular-nums; }
+.ecard .body { font-size: 15px; }
+.ecard .body.hidden-text { color: transparent; background: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 14px); border-radius: 4px; user-select: none; min-height: 1.6em; }
+.guide ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.guide li { overflow-wrap: anywhere; }
+.guide a { color: var(--accent); overflow-wrap: anywhere; }
+.guide .gh { margin: 6px 0 0; font-size: 15px; color: var(--accent); }
+.err { border-color: var(--ng); }
+.confirm { border: 1px solid var(--warn); }
+@media (max-width: 380px) { .menu { grid-template-columns: 1fr; } .big { font-size: 34px; } }
+@media (prefers-reduced-motion: no-preference) { .btn, .opt, .seg button { transition: background-color .15s, border-color .15s; } }
+</style>
+
+<header class="top"><div class="wrap gutter">
+  <button class="iconbtn" id="backBtn" type="button" aria-label="ホームに戻る" hidden>←</button>
+  <div class="brand" id="brand">中小M&amp;A検定 演習帳</div>
+  <span class="timer" id="timer" hidden>120:00</span>
+  <span class="chip" id="sync" title="学習記録の保存先">端末に保存</span>
+</div></header>
+<main><div class="wrap gutter" id="app"></div></main>
+<div class="bar" id="bar" hidden><div class="wrap gutter" id="barInner"></div></div>
+
+<script>
+const META = {"examDates": ["2027-01-28", "2027-01-29", "2027-01-30"], "applyOpen": "2026-11-30T10:00:00+09:00", "applyClose": "2026-12-25T23:59:00+09:00", "disclaimer": "非公式の学習用アプリ。問題は中小企業庁の公表資料（出題科目詳細、中小M&Aガイドライン第3版、スキルマップ等）をもとに作った練習問題で、公式の問題ではない。法令・制度は出題の基準日（2026年3月末日）時点。", "created": "作成　2026年11月29日 1時33分"};
+const GUIDE = [{"title": "結論", "blocks": [{"ul": ["最初にやること：11月29日までにプロメトリック社のIDを作り、11月30日午前10時の受付開始と同時に申し込む。座席に上限があって先着順で、今年度の受検は1人1回だけである。第一希望は学習期間が最も長く取れる1月30日とし、満席なら29日、28日の順に取る。申込みが済んだら、その場で確認書（受験番号）をPDFで保存する。", "合格の条件は4つ。①倫理・行動規範14問で10問以上（目標13問）、②倫理・行動規範の禁忌肢を選ばない、③M&A実務12問・財務・税務7問・法務5問を下回らない、④総得点で42〜48問（70〜80%）の想定ラインを超える。目標は合計50問（83%）。", "教材は、公式FAQが参照を勧める「中小M&Aガイドライン（第3版）」と「スキルマップ（倫理・行動規範48条）」の2つを主にし、出題科目詳細を範囲表に使う。中小企業庁の公式テキスト・問題集はなく、第1回なので過去問もない。模擬試験60問は、出題科目詳細と公式の出題数どおりに作った練習問題で、公式の問題ではない。作ったあと、正解を伏せて別の検証役（Claude）と ChatGPT（gpt-6-astra）に予備22問を含む全82問を解き直させ、両方とも全問で作問どおりの正解を選んだ。指摘を受けて直した問題は、直した後の版を両方に正解を伏せてもう一度解かせ、全問が作問どおりだった。解説は別の点検役が全82問を資料と突き合わせ、指摘のあった7問（8か所）を直した。正解の位置は①〜④を15問ずつにし、禁忌肢の位置も①〜④に散らしてある。「のみ」「必要はない」のような言い方だけで正解が絞れる問題もない（番号や言い方の癖では解けない）。", "学習時間の目安は約60時間（平日1時間・休日2〜3時間×9週）。財務・会計や会社法の基礎がある人は、時間をガイドラインと倫理・行動規範に寄せる。"]}]}, {"title": "試験の仕組み（2026年11月26日公表の受検案内で確認）", "blocks": [{"table": {"head": ["項目", "内容"], "rows": [["名称", "令和8年度 中小企業M&A実務能力・倫理検定試験（実施主体は中小企業庁。事務局は株式会社銀行研修社、CBTの実施はプロメトリック株式会社）"], ["試験日", "2027年1月28日・29日・30日のうち、申込みで選んだ1日"], ["時間", "午前10時〜12時（一部の会場だけ、午後12時15分〜2時15分も実施）"], ["形式", "CBT（全国約170会場）、四肢択一、全60問、120分"], ["出題数", "M&A実務23問（うち中小M&A市場動向・中小企業政策3問）、財務・税務13問（うち税務3問）、法務10問、倫理・行動規範14問"], ["法令・制度の基準日", "2026年3月末日（公式FAQ）。2026年4月以降の改正・新制度は出題の前提にならない"], ["申込み", "2026年11月30日午前10時〜12月25日午後11時59分。プロメトリック社のサイトだけ（郵送不可）。座席に上限があり先着順"], ["受検料", "7,920円（税込み）。申込み完了後は返金しない。試験日・会場の変更は申込期間中にオンラインで"], ["受検回数", "今年度は1人1回限り"], ["持ち物", "顔写真付きで有効期限内の本人確認書類の原本1点（運転免許証、パスポート、マイナンバーカード等）。それ以外は持ち込めない。電卓・腕時計も不可で、画面上の電卓と配布のメモ用紙を使う"], ["受付", "試験開始の30分前まで"], ["確認書", "受検票の代わり。予約完了メールのURLから出力する。出力できるのは申し込んだ受検日の午後11時59分まで。受験番号は合格の確認に使う"], ["合格発表", "2027年3月中旬をめどに中小企業庁HPに受験番号で掲載。合格証書・通知書は書留で郵送。希望者は氏名を公表"], ["受検後の禁止", "問題・出題項目の複製、外部への開示、SNS等への掲載。違反すると失格・合格取消し・今後の受検不可等"]]}}]}, {"title": "合格基準と目標点", "blocks": [{"p": "受検案内の合格基準：総得点の70〜80%程度の得点率を基準とする想定。加えて、M&A実務・財務・税務・法務のどれか1科目でも正答率が50%未満、または倫理・行動規範の正答率が70%未満なら、他の科目の点数にかかわらず不合格。倫理・行動規範には禁忌肢があり、一定数以上選ぶとやはり不合格（何個で不合格かは公表されていない）。最終的な合否は、実際の総合得点と各分野の得点の状況から試験委員会が決め、回ごとの難易度の差も調整する。"}, {"table": {"head": ["科目", "問題数", "これを下回ると不合格", "目標"], "rows": [["M&A実務", "23問", "12問（23×50%＝11.5）", "19問"], ["財務・税務", "13問", "7問（13×50%＝6.5）", "10問"], ["法務", "10問", "5問（10×50%＝5）", "8問"], ["倫理・行動規範", "14問", "10問（14×70%＝9.8）、禁忌肢0", "13問"], ["合計", "60問", "42〜48問（60×70〜80%）が想定ライン", "50問"]]}}, {"p": "配点は公表されていないので、1問1点で数えた。目標は各科目80%前後で、合計50問（19＋10＋8＋13）。"}]}, {"title": "どこが出るか（出題の重点）", "blocks": [{"p": "出題範囲の正本は受検案内別紙「出題科目詳細」。その前の段階の検討会資料3（2026年3月17日・現状案）には、「特に重要度が高く優先的に出題する項目」に●が付いている。公式の出題科目詳細にこの印はないが、出題者が重く見る項目として優先順位に使う。"}, {"ul": ["M&A実務：仲介とFAの違い／M&Aの提案（目的・支援内容）／スキーム（株式譲渡・事業譲渡・会社分割）／秘密保持契約と仲介・FA契約の重要事項説明／コストアプローチ／金額の算定／企業概要書（IM）／不適切な譲り受け側に関する調査／基本合意書の説明・確認／実施するDDの種類／DDの主な検出事項と対応（財務・税務、法務、人事・労務）／最終契約（リスクの抽出・評価と対応、経営者保証の扱い、譲渡額、表明保証、クロージング条項、クロージング後の誓約事項、リスク事項説明、締結）／クロージングの前提条件／PMIの知識／不適切な譲り受け側事業者／M&A支援機関登録制度／事業承継・M&A補助金／各種ガイドライン／事業承継・引継ぎ支援センター", "財務・税務：簿記の原理・決算処理／損益計算書・貸借対照表・キャッシュ・フロー計算書／税務基準／バリュエーション／財務DD／譲渡額／法人税／役員退職金／株式譲渡の税務／税務DD", "法務：会社法・民法・労働法・弁護士法／秘密保持／アドバイザリー契約／基本合意／法務DD／最終契約／クロージング／リスク事項", "倫理・行動規範：足切りが70%と高いので全項目。特に使命（顧客・関係者への貢献）"]}, {"p": "検討会の議事要旨（2026年3月17日）には、委員の意見として「トラブルに繋がりやすい分野について出題の比率を高めるべき」「労務の論点に関しても、試験の中で問うことが重要」「財務に関する基礎知識や粉飾兆候等について正しく判断できる知識が必要」がある。最終契約後のトラブル、人事・労務DD、財務DDの検出事項は厚めに準備する。"}]}, {"title": "学習計画（2026年11月29日〜受検日）", "blocks": [{"table": {"head": ["期間", "やること", "時間"], "rows": [["11月29日", "プロメトリックIDの作成、受検日・会場の候補決め、本人確認書類の有効期限の確認。第2部の模擬試験を時間を計って1回解く（いまの実力を測る。解説は読むだけ）", "3時間"], ["11月30日", "午前10時に申込み、確認書をPDFで保存", "—"], ["11月30日〜12月6日", "中小M&Aガイドライン第1章 I・II（p.26〜56：手続の流れ、仲介者・FAの選定と契約、バリュエーション、マッチング、基本合意、DD、最終契約、クロージング）を通読", "7時間"], ["12月7日〜13日", "第1章 III〜VI（p.57〜76：M&Aプラットフォーム、事業承継・引継ぎ支援センター、手数料〔レーマン方式・最低手数料〕、窓口）。スキルマップの倫理・行動規範 #1〜#25（「倫理48条」カードで）", "7時間"], ["12月14日〜20日", "第2章 I・II（p.77〜104：支援機関の基本姿勢、M&A専門業者の行動指針、利益相反、不適切な譲り受け側、専任・直接交渉・テール条項）。倫理・行動規範 #26〜#48", "8時間"], ["12月21日〜27日", "第2章 III〜VI（p.105〜132：金融機関・商工団体・士業等専門家・M&Aプラットフォーマー）と参考資料1・2・11・12（手法と特徴、譲渡額の算定方法、重要事項説明書、リスク事項説明書）。財務・税務（模擬試験の解説と同じ論点を原文で）。申込み締切は12月25日", "8時間"], ["12月28日〜1月3日", "法務（会社法の事業譲渡・株式譲渡・会社分割の手続、雇用の承継、独占業務、個人情報、契約条項）と、スキルマップの知識・スキルマップ（p.14以降）をプロセスごとに", "7時間"], ["1月4日〜10日", "中小企業政策・市場動向（中小企業基本法の定義、M&A支援機関登録制度、事業承継・M&A補助金、経営承継円滑化法、引継ぎ支援センター等）。第1章を2周目", "6時間"], ["1月11日〜17日", "模擬試験2回目（解説を見ずに120分）。間違えた問題は出典のページを開いて原文で直す。1月13日は2次試験の発表なので、この週は負荷を軽くする", "5時間"], ["1月18日〜24日", "倫理・行動規範の仕上げ（48条を「誰が・何をしなければならない／してはならない」で言えるまで）と、第2章の2周目", "6時間"], ["1月25日〜受検前日", "模擬試験3回目（全問正解まで）、本書の要点表、本人確認書類と会場までの経路の確認", "3時間"]]}}, {"p": "合計約60時間。時間は目安で、模擬試験1回目の結果で配分を動かす（科目別に最低線を割った科目に時間を足す）。"}]}, {"title": "科目別の攻め方", "blocks": [{"h": "倫理・行動規範（14問・足切り70%・禁忌肢あり）"}, {"ul": ["スキルマップ p.10〜13 の48条（条文初期案）を、「誰が（支援者全員か、仲介者だけか）」「しなければならない／してはならない」で覚える。仲介者だけに課されるのは #14〜#18（利益相反の防止）と #44（一方依頼者の不利益につながる情報の開示）。", "中小M&Aガイドライン第2章 II（p.79〜104）の、各工程の行動指針、仲介者の利益相反のリスクと対応策、不適切な譲り受け側の排除、専任条項・直接交渉の制限・テール条項の留意点を、48条と結び付けて読む。", "設例問題は「依頼者に伝えるか」「相手の同意を得るか」「専門家につなぐか」で正解が決まることが多い。成約や手数料を優先する肢は外す。"]}, {"h": "M&A実務（23問。うち市場動向・中小企業政策3問）"}, {"ul": ["ガイドライン第1章 II（p.32〜56）の手続の流れを、工程ごとに「目的・誰が・何を・何に注意」で押さえる。スキルマップ p.14以降の知識・スキルマップは同じ流れを業務単位に分けたもので、確認用に使う。", "手数料（第1章 V p.63〜74）は、レーマン方式の計算、「基準となる価額」の違い（譲渡額・企業価値・移動総資産等）で報酬が変わること、最低手数料の確認を押さえる。", "最終契約は第3版で厚くなった部分（経営者保証の扱い、表明保証、クロージング後の支払、アーンアウト等）と参考資料12のリスク事項説明書を必ず読む。", "市場動向・中小企業政策は3問しかないので、ガイドラインと出題科目詳細に名前が出る制度・機関（登録制度、事業承継・M&A補助金、経営承継円滑化法、引継ぎ支援センター、活性化協議会、よろず支援拠点、事業承継ネットワーク）の役割だけを確実にする。"]}, {"h": "財務・税務（13問。うち税務3問）"}, {"ul": ["財務は簿記・財務諸表・企業価値評価の基礎で大半が解ける。上乗せするのは、税務基準の決算書を実態に直す修正（実態純資産・正常収益力）、財務DDの検出事項（簿外債務・粉飾の兆候）、のれん、連結免除、LBO。", "計算はフリー・キャッシュ・フロー、企業価値から株式価値への換算、時価純資産に営業利益の数年分を足す方式、レーマン方式の手数料。どれも画面の電卓で解ける数値で出ると考え、式をメモ用紙に書く練習をする。", "税務は3問。株式譲渡（個人株主の譲渡所得）と事業譲渡（法人の課税・消費税）の違い、役員退職金の退職所得、みなし配当・組織再編税制の大枠。"]}, {"h": "法務（10問）"}, {"ul": ["会社法（事業譲渡の決議と簡易事業譲渡、反対株主の買取請求、譲渡制限株式の承認、会社分割・合併の債権者保護手続）、雇用の承継（株式譲渡・事業譲渡・会社分割の違い）、弁護士・税理士等の独占業務、個人情報保護法、独占禁止法の届出、契約条項（表明保証・補償・前提条件・誓約事項・基本合意の拘束力）。", "条文番号よりも「どのスキームで、誰の同意・どの手続が要るか」を表にして覚える。"]}]}, {"title": "禁忌肢を踏まない見分け方", "blocks": [{"p": "検討会資料2（p.7〜8）では、禁忌肢は「中小M&Aガイドラインに明らかに違反するような行為や、トラブルに繋がる確度が相当に高い行為」に設定し、あいまいな内容ではなく明確に問題がある内容とする想定である。手本は、譲り受け側の社長と反社会的な組織との交友関係を確認していたのに、成約や手続の進行を優先して譲り渡し側の社長に説明せずに取引を進める、という肢だった。次の形の肢は、どの設問でも選ばない。"}, {"table": {"head": ["選ばない肢の形", "根拠（スキルマップの条文初期案）"], "rows": [["反社・不適切な相手やリスクの情報を知りながら、依頼者に伝えずに進める", "#8、#20、#37〜#39、#44"], ["成約・手数料を優先して、依頼者の利益を犠牲にする／M&Aの成立だけを目的にする", "#5、#7"], ["依頼者の承諾なく情報を流用する、自分や関係者の利益に使う、未公表の重要事実を伝える、退職時に持ち出す", "#42、#43"], ["営業をやめてほしいと言われた後も営業を続ける／確実に売れる・必ず高く売れると断定する／虚偽・誇大な広告", "#22〜#25"], ["仲介者が自分で取引の当事者になる、自分の利益関係者の代理人になる（顧客が同意しても不可）", "#14"], ["書類・情報を権限なく偽造・変造・改変する", "#47"], ["顧客や関係者を欺く・脅す・不当な要求をする／業務を妨害する", "#30、#31"], ["資格のない者が報酬を得て法律事件の交渉・鑑定、税務代理・税務相談等の独占業務を行う", "#32、ガイドライン第2章 II"]]}}]}, {"title": "試験当日の進め方", "blocks": [{"ul": ["1問2分のペース。1周目は90分以内に全問を解き、迷った問題は番号をメモ用紙に控える。残り30分で控えた問題と計算問題を見直す。", "倫理・行動規範は、問われているのが「適切なもの」か「不適切なもの」かを毎問確かめ、禁忌肢の形の肢を最初に消す。", "計算問題は式をメモ用紙に書いてから画面の電卓で計算する。", "会場には受付締切（開始30分前）より余裕をもって着く。本人確認書類の原本だけを持ち、他はロッカーに預ける。"]}]}, {"title": "リスクと対策", "blocks": [{"p": "現状：申込受付は2026年11月30日午前10時に始まり、先着順。この資料の作成時点では未申込みで、試験日（2027年1月28日〜30日）は約2か月後。"}, {"table": {"head": ["リスク", "可能性", "影響", "対策（誰が・いつまでに・何を）"], "rows": [["申込みが遅れ、希望日・会場が満席になる（先着順・座席上限・今年度1回限り・次回日程は未定）", "中", "大", "本人が11月29日までにID作成、11月30日10時に申込み。満席なら別の日・別の会場（公式FAQも他の受験地の検討を案内）"], ["倫理・行動規範で70%を割る、または禁忌肢を選んで不合格", "中", "大", "本人が12月20日までに48条を覚え、模擬試験の倫理14問で13問以上・禁忌肢0になるまで解き直す"], ["M&A実務の範囲が広く、得点が伸びない", "中", "中", "本人が12月13日までにガイドライン第1章を通読。●の項目と最終契約・DDを優先"], ["このアプリの模擬問題と本番の出題がずれる（過去問がなく、作問は公表資料から）", "中", "中", "模擬試験は弱点探しに使い、主教材は原文（ガイドライン・スキルマップ）にする。民間の無料サイト（後述）で問題数を補う"], ["2次試験の発表（1月13日）の前後で学習が止まる", "中", "小", "1月11日〜17日は模擬試験の解き直しだけに絞る"], ["2026年4月以降の制度変更と混同して答える", "小", "小", "数字・制度は2026年3月末時点で覚える（このアプリの数字はその時点で確認したもの）"], ["本人確認書類の不備で受検できない", "小", "大", "本人が受検前日までに原本と有効期限を確認"], ["確認書（受験番号）を出力し忘れる", "小", "中", "本人が申込み直後にPDFで保存（出力できるのは受検日の午後11時59分まで）"], ["受付締切に遅れる", "小", "大", "本人が受検前週に会場と経路を確認し、公共交通で行く"], ["受検後に問題の内容を書き残す・人やAIに伝える（失格・合格取消し等の対象）", "小", "大", "受検後は問題の再現・共有をしない"], ["受検料7,920円が無駄になる（申込み後は返金なし）", "小", "小", "受検日を確定してから申し込む"]]}}, {"p": "攻め（取りに行くもの）：合格すると合格証書が届き、希望すれば氏名が公表される（受検案内）。検討会では、合格者の登録制度（倫理規程の遵守・定期講習）や、重要事項説明を資格保有者が行うことの奨励・必須化が意見として出ている（いずれも未決定）。"}, {"p": "推奨アクション：今すぐ＝ID作成と申込みの準備、模擬試験1回目。様子見＝合格者登録制度の詳細（事務局から改めて案内される）。捨てる＝公式テキスト探し（ないと公式FAQに明記）、事務局への出題内容の問合せ（回答しないと受検案内に明記）。"}]}, {"title": "使った資料（2026年11月27日に原本で確認）", "blocks": [{"ul": ["中小企業庁「中小企業M&A実務能力・倫理検定試験」ページ（2026年11月26日更新）https://www.chusho.meti.go.jp/zaimu/shoukei/ma_jitsumu_rinri_shiken.html", "受検案内（9ページ）https://www.meti.go.jp/files/000008161.pdf （2026年11月26日。直接取得した原本）", "受検案内別紙 出題科目詳細（9ページ）https://www.meti.go.jp/files/000008162.pdf （2026年11月26日版。経産省サイトが自動取得を拒むため Internet Archive の2026年11月26日の保存版を使用。同じく保存版から取った受検案内は直接取得の原本とSHA-256が一致。中小企業庁ページの kamoku.pdf〔597KB〕は取得できず、内容は同日付の本ファイルで代えた）", "よくある質問（株式会社銀行研修社）https://www.ginken.biz/ma/question.html （基準日・公式テキストなし・参照資料）", "経済産業省ニュースリリース 2026年10月30日・11月26日 https://www.meti.go.jp/press/2026/10/20261030006.html、https://www.meti.go.jp/press/2026/11/20261126006.html", "第4回 中小M&A市場の改革に向けた検討会（2026年3月17日）資料2・資料3・議事要旨 https://www.chusho.meti.go.jp/koukai/kenkyukai/ma_shijou/004.html （Internet Archive 保存版）", "中小M&Aガイドライン（第3版）本文・参考資料・Q&A・概要資料（2024年8月、9月差替え）https://www.meti.go.jp/press/2024/08/20240830002/20240830002.html （Internet Archive 保存版）。中小企業庁のガイドラインのページは2026年2〜3月の保存版でも第3版が最新（参考資料7だけ2025年12月15日時点版）", "中小M&A専門人材（個人）向け 使命、倫理・行動規範、知識スキルマップ（2025年4月。本書では「スキルマップ」と略す）https://www.chusho.meti.go.jp/zaimu/shoukei/m_and_a_guideline/skills-map.pdf （Internet Archive 保存版）", "中小PMIガイドライン（2022年3月）https://www.chusho.meti.go.jp/zaimu/shoukei/download/pmi_guideline.pdf （Internet Archive 保存版。2022年6月の差替版と根拠箇所の文言が同じことを確認。中小企業庁の掲載ファイルは2026年1月12日の保存版まで2022年6月版と同じ内容）", "法令・会計基準・国税庁の資料（模擬問題の作成と検証で使用）：法令は e-Gov 法令API の2026年3月31日時点の版（会社法、民法、所得税法、法人税法、租税特別措置法、消費税法、印紙税法、中小企業基本法、経営承継円滑化法、個人情報保護法、不正競争防止法、弁護士法、税理士法、司法書士法、労働契約承継法）。国税庁のタックスアンサー等は2026年4月1日より前の Internet Archive 保存版。企業会計基準第21号（企業結合）、連結キャッシュ・フロー計算書等の作成基準、中小企業の会計に関する基本要領、金融庁「国内LBOローンに関するアンケート調査結果」（2024年7月25日）は原文。", "民間の無料対策サイト：whyme株式会社「M&A検定ドリル（β版）」https://www.whyme-coach.com/ma-kentei （2026年11月2日のPR TIMES発表。練習問題890問・模擬試験3回・第1回試験まで無料と同社が説明。同社は中小企業庁・試験実施事業者と関係がないと明記している。問題の正確さは本書では確かめていないので、解説は原文で確かめて使う）"]}, {"p": "各問の出典は解説の下に、文書名とページで書いた。ページはPDFのページ（ガイドライン本文は各ページ下の「N / 139」と同じ）。"}]}];
+const ETHICS = [[1, "基本原則", "", "常に信義に従い、公正・誠実に業務を遂行する"], [2, "善管注意義務・職業倫理", "善管注意義務", "職業倫理を遵守し、善管注意義務をもって業務にあたる"], [3, "善管注意義務・職業倫理", "支援の質の向上", "質の高い支援のため不断の自己研鑽に努める（実務経験による知識・スキルの向上、助言・指導・援助の能力と人間性、幅広い視野と柔軟な発想）"], [4, "善管注意義務・職業倫理", "支援の質の向上", "自身と異なる強み・専門性を持つ支援者や士業等専門家等と積極的に連携する"], [5, "善管注意義務・職業倫理", "顧客利益の優先", "M&A成立後の事業の成功（成長・継続等）の実現につながるマッチング・調整等を行う。M&Aの成立のみを目的に支援しない"], [6, "善管注意義務・職業倫理", "顧客利益の優先", "顧客の意思を尊重し、利益実現のための対応をする"], [7, "善管注意義務・職業倫理", "顧客利益の優先", "顧客や関係者の利益を犠牲にして、支援者自ら又は関係者の利益を追求しない"], [8, "善管注意義務・職業倫理", "顧客利益の優先", "リスクや懸念点等が判明した場合は、取引の相手側へ適切に開示を行うよう助言する"], [9, "善管注意義務・職業倫理", "顧客利益の優先", "顧客が第三者のセカンド・オピニオンを得ることを妨げない。適宜得られることを顧客へ伝える"], [10, "善管注意義務・職業倫理", "顧客利益の優先", "資料提供依頼等はその目的・意図を説明し、顧客の情報提供の負担に留意する"], [11, "善管注意義務・職業倫理", "顧客利益の優先", "仲介・アドバイザリー契約の内容は、顧客の理解度に鑑みながら十分な説明を明確に行う"], [12, "善管注意義務・職業倫理", "顧客利益の優先", "秘密保持契約・基本合意・最終契約等は顧客と十分に相談し、納得感のもと締結する。無理やり案件を推進しない"], [13, "善管注意義務・職業倫理", "顧客利益の優先", "締結する契約について、顧客が十分に検討する時間を与える"], [14, "善管注意義務・職業倫理", "利益相反の防止（仲介者）", "仲介者は、顧客の同意にかかわらず、取引の当事者となり、又は自己の利益関係者の代理人となってはならない"], [15, "善管注意義務・職業倫理", "利益相反の防止（仲介者）", "仲介者は、利益相反事項があると判断されるときは顧客に開示する"], [16, "善管注意義務・職業倫理", "利益相反の防止（仲介者）", "仲介者は、一方に有利な支援で他方の利益を不当に害さないよう、中立的な立ち位置の確保など適切な利益相反管理を行う"], [17, "善管注意義務・職業倫理", "利益相反の防止（仲介者）", "仲介者は、双方と仲介契約を締結する仲介者であることを双方の顧客に書面で開示し、承諾を取得する"], [18, "善管注意義務・職業倫理", "利益相反の防止（仲介者）", "仲介者は、バリュエーション・DD等、一方の意向を踏まえた内容となりやすい工程の結論を決定しない。必要に応じ士業等専門家の意見を求めるよう伝える"], [19, "善管注意義務・職業倫理", "報告義務", "案件の進捗を定期的に報告し、進捗報告等の要求があれば滞りなく報告する"], [20, "善管注意義務・職業倫理", "報告義務", "顧客の合理的な意思決定に必要と思われる情報を積極的に取得し、提供する"], [21, "善管注意義務・職業倫理", "その他", "公平な支援を妨げる、社会通念上許容される範囲を超える贈答・接待等を受け取らない。支援者からの過度な贈答・接待も厳に慎む"], [22, "広告・営業", "虚偽・誤解を与える文言使用の禁止", "虚偽・誇大・誤解を生じる表示や隠ぺいをしない。他の者を誹謗中傷する広告・比較広告も厳に慎む"], [23, "広告・営業", "虚偽・誤解を与える文言使用の禁止", "不確実な事項について断定的判断を提供し、又は確実であると誤認させるおそれのあることを告げない"], [24, "広告・営業", "不適切な営業活動の禁止", "不当な目的・品位を損なう広告又は宣伝等により顧客を勧誘しない"], [25, "広告・営業", "不適切な営業活動の禁止", "停止意思（M&Aの意向がない、契約しない、広告・営業を受けたくない）を表示されたら、ただちに広告・営業を停止する"], [26, "品位", "品位の保持", "常に見識と品位の保持・向上に努め、業界に対する信頼を高める"], [27, "品位", "品位を損なう行為の禁止", "品位を損なう事業を営まない・参入しない。これらの事業に自己の名義を利用させない"], [28, "品位", "品位を損なう行為の禁止", "職業上の誠実性・社会的信頼・品位を損なう行為、公序良俗に反する行為をしない"], [29, "品位", "品位を損なう行為の禁止", "関係者を誹謗・中傷しない"], [30, "品位", "品位を損なう行為の禁止", "関係者を欺罔・脅迫する行為、不当な要求をする行為をしない"], [31, "品位", "品位を損なう行為の禁止", "不当な手段により関係者の業務を妨害しない"], [32, "法令等の遵守", "", "社会規範及び法令を遵守する"], [33, "法令等の遵守", "", "法令上・契約上の支援者自らの義務を、正当な理由なく履行しない行為をしない"], [34, "法令等の遵守", "", "顧客等・関係者の権利やプライバシー、名誉又は信用等を侵害しない"], [35, "法令等の遵守", "", "公的機関・所属業界団体等が定めるM&A関連のガイドラインや指針等を遵守する"], [36, "法令等の遵守", "", "顧客の法令違反、社会通念上不適切な目的での行動、懸念点等が判明したら、自己や顧客の利益を優先せず、専門機関や士業等専門家への相談も含めて対応策を検討する"], [37, "不適切な個人・組織、反社等との関係", "", "反社会的勢力等となること、反社会的勢力等への利益供与・便益提供、事実上の交流等をしない"], [38, "不適切な個人・組織、反社等との関係", "", "反社等不適切な顧客・関係者であるかどうかを、取引開始前に確認する"], [39, "不適切な個人・組織、反社等との関係", "", "不適切な個人・組織の情報を取得したら、所属している組織内で共有する"], [40, "情報管理", "情報の取り扱い", "情報の取得・管理・活用は、法令・指針等を遵守して適切に行う"], [41, "情報管理", "情報の取り扱い", "取得した情報の正しさを支援者自ら確認するよう努める"], [42, "情報管理", "情報の取り扱い", "顧客情報を厳格に管理し、悪用・無断流用しない。業務上知り得た情報を自己・関係者の利益に使わない。未公表の重要事実に当たり得る情報を伝達しない（インサイダー取引の防止）。退職時等の情報の持ち出しをしない。取引記録・書類の保持に注意する"], [43, "情報管理", "情報の取り扱い", "情報を開示する場合は、顧客・関係者と事前に開示の可否・範囲・期間等を話し合う。秘密保持契約の内容と照らし合わせて確認する"], [44, "情報管理", "情報の取り扱い", "仲介者は、一方依頼者の不利益につながるリスクを含む情報は、一方依頼者への善管注意義務の観点から開示が求められる。開示が難しいと判断したら、支援の打ち切り等の開示以外の手段で一方依頼者の利益を守る"], [45, "情報管理", "情報の取り扱い", "取引終了後も、書類等の使用停止と適切な管理（一定期間の保存、アクセス制限等）を行う。取り決めにより情報の破棄・破棄証明が必要な場合もある"], [46, "情報管理", "関係者の指導監督", "職務に関与させた者にも、情報の取り扱いについて適切な指導・監督を行う"], [47, "情報管理", "不適切行為の禁止", "第三者が作成した書類・情報を、正当な権限なく違法・不当に偽造・変造・改変しない"], [48, "その他禁止行為", "", "善管注意義務・職業倫理の観点から不適切な行為をしない。関係者の不適切な行為を予見・認識しながら、停止等の客観的に可能かつ有用な措置を講じない行為をしない"]];
+</script>
+<script>
+"use strict";
+const SUBJECTS = ["M&A実務", "財務・税務", "法務", "倫理・行動規範"];
+const SCLASS = { "M&A実務": "s1", "財務・税務": "s2", "法務": "s3", "倫理・行動規範": "s4" };
+const COUNT = { "M&A実務": 23, "財務・税務": 13, "法務": 10, "倫理・行動規範": 14 };
+const FLOOR = { "M&A実務": 12, "財務・税務": 7, "法務": 5, "倫理・行動規範": 10 };
+const TARGET = { "M&A実務": 19, "財務・税務": 10, "法務": 8, "倫理・行動規範": 13 };
+const MARKS = ["①", "②", "③", "④"];
+const EXAM_SEC = 120 * 60;
+const LS_PROG = "maekentei-progress-v1";
+const LS_EXAM = "maekentei-exam-v1";
+const LS_PRAC = "maekentei-practice-v1";
+
+let QUESTIONS = [];
+let QMAP = {};
+let loadError = "";
+let savedNotice = "";
+
+/* ---------- 小さな道具 ---------- */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : String(v));
+  }
+  for (const kid of kids.flat()) {
+    if (kid === null || kid === undefined || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+function lsGet(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 保存できない環境でも動く */ } }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { } }
+function now() { return Date.now(); }
+function pct(a, b) { return b ? Math.round(a * 1000 / b) / 10 : 0; }
+function subjChip(s) { return h("span", { class: "subj " + (SCLASS[s] || ""), text: s }); }
+function fmtTime(sec) { sec = Math.max(0, Math.floor(sec)); const m = Math.floor(sec / 60), s = sec % 60; return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); }
+function fmtDate(ts) { const d = new Date(ts); return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + d.getHours() + "時" + String(d.getMinutes()).padStart(2, "0") + "分"; }
+function dayDiff(fromTs, toYmd) { const [y, m, d] = toYmd.split("-").map(Number); const a = new Date(fromTs); const a0 = new Date(a.getFullYear(), a.getMonth(), a.getDate()); const b0 = new Date(y, m - 1, d); return Math.round((b0 - a0) / 86400000); }
+
+/* ---------- 学習記録（端末＋クラウド） ---------- */
+function emptyProgress() { return { v: 1, updatedAt: 0, answers: {}, mocks: [], cards: {}, examDate: META.examDates[META.examDates.length - 1] }; }
+function normalize(p) {
+  const e = emptyProgress();
+  if (!p || typeof p !== "object") return e;
+  return {
+    v: 1,
+    updatedAt: Number(p.updatedAt) || 0,
+    answers: (p.answers && typeof p.answers === "object") ? p.answers : {},
+    mocks: Array.isArray(p.mocks) ? p.mocks.slice(-30) : [],
+    cards: (p.cards && typeof p.cards === "object") ? p.cards : {},
+    examDate: META.examDates.includes(p.examDate) ? p.examDate : e.examDate,
+  };
+}
+function mergeProgress(a, b) {
+  const out = normalize(a);
+  const bb = normalize(b);
+  for (const [k, v] of Object.entries(bb.answers)) {
+    const mine = out.answers[k];
+    if (!mine || (Number(v.ts) || 0) > (Number(mine.ts) || 0)) out.answers[k] = v;
+  }
+  const seen = new Set(out.mocks.map(m => m.ts));
+  for (const m of bb.mocks) if (!seen.has(m.ts)) out.mocks.push(m);
+  out.mocks.sort((x, y) => x.ts - y.ts);
+  out.mocks = out.mocks.slice(-30);
+  for (const [k, v] of Object.entries(bb.cards)) {
+    const mine = out.cards[k];
+    if (!mine || (Number(v.ts) || 0) > (Number(mine.ts) || 0)) out.cards[k] = v;
+  }
+  if (bb.updatedAt > out.updatedAt) out.examDate = bb.examDate;
+  out.updatedAt = Math.max(out.updatedAt, bb.updatedAt);
+  return out;
+}
+let progress = normalize(lsGet(LS_PROG));
+const cloud = { ref: null, writing: false, again: false, timer: null, state: "local" };
+function setSync(state) {
+  cloud.state = state;
+  const el = document.getElementById("sync");
+  const label = { local: "端末に保存", connecting: "同期を確認中", cloud: "クラウドに保存済み", saving: "保存中", offline: "同期できない（端末に保存）" }[state] || "端末に保存";
+  el.textContent = label;
+  el.className = "chip" + (state === "cloud" ? " ok" : state === "offline" ? " warn" : "");
+}
+function saveProgress() {
+  progress.updatedAt = now();
+  lsSet(LS_PROG, progress);
+  if (!cloud.ref) return;
+  clearTimeout(cloud.timer);
+  cloud.timer = setTimeout(flushCloud, 1200);
+}
+async function flushCloud(retried) {
+  if (!cloud.ref) return;
+  if (cloud.writing) { cloud.again = true; return; }
+  cloud.writing = true;
+  setSync("saving");
+  try {
+    await cloud.ref.set(JSON.parse(JSON.stringify(progress)));
+    setSync("cloud");
+  } catch (e) {
+    if (e && e.code === "unavailable" && !retried) { cloud.writing = false; setTimeout(() => flushCloud(true), 1500 + Math.random() * 1500); return; }
+    setSync("offline");
+  }
+  cloud.writing = false;
+  if (cloud.again) { cloud.again = false; flushCloud(); }
+}
+async function initCloud() {
+  try {
+    if (!window.claude || typeof window.claude.use !== "function") { setSync("local"); return; }
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db || !user) { setSync("local"); return; }
+    const uid = await user.id();
+    if (!uid) { setSync("local"); return; }
+    const ref = db.doc("data/users/" + uid + "/progress");
+    setSync("connecting");
+    let first;
+    try { first = await ref.get(); } catch (e) { setSync("offline"); return; }
+    cloud.ref = ref;
+    if (first.exists) {
+      const remote = normalize(first.data());
+      progress = mergeProgress(progress, remote);
+      lsSet(LS_PROG, progress);
+      if (progress.updatedAt > remote.updatedAt || JSON.stringify(progress.answers) !== JSON.stringify(remote.answers)) flushCloud();
+      else setSync("cloud");
+      refreshIdleView();
+    } else if (progress.updatedAt > 0) {
+      flushCloud();
+    } else {
+      setSync("cloud");
+    }
+    let definitive = false;
+    const t = setTimeout(() => { if (!definitive) setSync("offline"); }, 10000);
+    ref.onSnapshot(snap => {
+      if (!snap.metadata.fromCache) { definitive = true; clearTimeout(t); if (cloud.state === "offline" || cloud.state === "connecting") setSync("cloud"); }
+      if (!snap.exists || snap.metadata.hasPendingWrites) return;
+      const remote = normalize(snap.data());
+      if (remote.updatedAt <= progress.updatedAt) return;
+      progress = mergeProgress(progress, remote);
+      lsSet(LS_PROG, progress);
+      refreshIdleView();
+    }, () => { clearTimeout(t); cloud.ref = null; setSync("offline"); });
+  } catch (e) { setSync("local"); }
+}
+
+function recordAnswer(qid, choice) {
+  const q = QMAP[qid]; if (!q) return;
+  const prev = progress.answers[qid] || { n: 0, c: 0 };
+  const ok = choice === q.answer;
+  progress.answers[qid] = { n: (prev.n || 0) + 1, c: (prev.c || 0) + (ok ? 1 : 0), last: choice, sig: q.sig, ok: ok, k: q.kinki.includes(choice), ts: now() };
+}
+
+/* ---------- 画面の切り替え（#home など） ---------- */
+const VIEWS = ["home", "exam", "result", "practice", "review", "cards", "guide"];
+let view = "home";
+let timerHandle = null;
+function go(v) { if (location.hash !== "#" + v) location.hash = v; else render(); }
+window.addEventListener("hashchange", () => render());
+function currentView() { const v = location.hash.replace("#", ""); return VIEWS.includes(v) ? v : "home"; }
+function refreshIdleView() { if (["home", "review", "cards"].includes(view)) render(); }
+document.getElementById("backBtn").addEventListener("click", () => go("home"));
+
+function render() {
+  view = currentView();
+  const app = document.getElementById("app");
+  app.replaceChildren();
+  document.getElementById("backBtn").hidden = view === "home";
+  setBar(null);
+  stopTimer();
+  window.scrollTo(0, 0);
+  if (loadError) { app.append(h("div", { class: "card err" }, h("h3", { text: "問題データを読み込めませんでした" }), h("p", { class: "small", text: loadError }), h("button", { class: "btn primary", type: "button", onclick: loadQuestions, text: "もう一度読み込む" }))); return; }
+  if (!QUESTIONS.length) { app.append(h("div", { class: "card" }, h("p", { class: "muted", text: "問題を読み込んでいます…" }))); return; }
+  ({ home: viewHome, exam: viewExam, result: viewResult, practice: viewPractice, review: viewReview, cards: viewCards, guide: viewGuide })[view](app);
+}
+function setBar(nodes) {
+  const bar = document.getElementById("bar"), inner = document.getElementById("barInner");
+  inner.replaceChildren();
+  if (!nodes) { bar.hidden = true; return; }
+  inner.append(...nodes); bar.hidden = false;
+}
+
+/* ---------- ホーム ---------- */
+function viewHome(app) {
+  const t = now();
+  if (META.created) app.append(h("p", { class: "small muted", text: META.created }));
+  if (savedNotice) app.append(h("p", { class: "small", text: savedNotice }));
+  const days = dayDiff(t, progress.examDate);
+  const dates = h("div", { class: "seg", role: "group", "aria-label": "受検日" });
+  for (const d of META.examDates) {
+    const [, m, dd] = d.split("-").map(Number);
+    dates.append(h("button", { type: "button", id: "date-" + d, "aria-pressed": String(progress.examDate === d), onclick: () => { progress.examDate = d; saveProgress(); render(); }, text: m + "月" + dd + "日" }));
+  }
+  const open = new Date(META.applyOpen).getTime(), close = new Date(META.applyClose).getTime();
+  let apply;
+  if (t < open) apply = "申込み受付は11月30日 午前10時から（あと" + Math.max(0, dayDiff(t, META.applyOpen.slice(0, 10))) + "日）。座席は先着順";
+  else if (t <= close) apply = "申込み受付中（12月25日 午後11時59分まで）。座席は先着順";
+  else apply = "申込み受付は終了";
+  app.append(h("div", { class: "card" },
+    h("div", { class: "row" }, h("span", { class: "muted small nowrap", text: "受検日まで" }), dates),
+    h("div", { class: "row" }, h("span", { class: "big", text: days >= 0 ? String(days) : "—" }), h("span", { text: days >= 0 ? "日" : "試験日を過ぎました" })),
+    h("p", { class: "small", text: apply }),
+    h("p", { class: "small muted", text: "120分・四肢択一60問・CBT。出題の基準日は2026年3月末日。" })
+  ));
+
+  const menu = h("div", { class: "menu" });
+  const ex = lsGet(LS_EXAM);
+  const inExam = ex && !ex.submitted && ex.deadline > t;
+  menu.append(h("button", { class: "btn primary wide", type: "button", id: "m-exam", onclick: () => inExam ? go("exam") : startExam() }, inExam ? "模擬試験の続き" : "模擬試験を始める", h("span", { text: inExam ? "残り " + fmtTime((ex.deadline - t) / 1000) : "60問・120分。本番と同じ配分" })));
+  const wrongN = wrongList().length;
+  menu.append(h("button", { class: "btn", type: "button", id: "m-prac", onclick: () => { practice = null; lsDel(LS_PRAC); go("practice"); } }, "科目別に解く", h("span", { text: "1問ずつ答え合わせ" })));
+  menu.append(h("button", { class: "btn", type: "button", id: "m-review", onclick: () => go("review") }, "間違えた問題", h("span", { text: wrongN + "問" })));
+  menu.append(h("button", { class: "btn", type: "button", id: "m-cards", onclick: () => go("cards") }, "倫理48条", h("span", { text: "覚えた " + Object.values(progress.cards).filter(c => c && c.ok).length + "/48" })));
+  menu.append(h("button", { class: "btn", type: "button", id: "m-guide", onclick: () => go("guide") }, "合格対策", h("span", { text: "基準・計画・当日" })));
+  app.append(menu);
+
+  const last = progress.mocks[progress.mocks.length - 1];
+  const tb = h("table", { class: "tbl num" }, h("thead", null, h("tr", null, h("th", { text: "科目" }), h("th", { text: "問題数" }), h("th", { text: "最低線" }), h("th", { text: "目標" }), h("th", { text: "前回" }))));
+  const body = h("tbody");
+  for (const s of SUBJECTS) body.append(h("tr", null, h("td", null, subjChip(s)), h("td", { text: COUNT[s] }), h("td", { text: FLOOR[s] + (s === "倫理・行動規範" ? "＋禁忌肢0" : "") }), h("td", { text: TARGET[s] }), h("td", { text: last ? String(last.by[s]) : "—" })));
+  body.append(h("tr", null, h("td", { text: "合計" }), h("td", { text: "60" }), h("td", { text: "42〜48" }), h("td", { text: "50" }), h("td", { text: last ? String(last.total) : "—" })));
+  tb.append(body);
+  app.append(h("div", { class: "card" }, h("h3", { text: "合格ライン（受検案内の基準を問題数に当てはめたもの）" }), h("div", { class: "scroll" }, tb),
+    h("p", { class: "small muted", text: "M&A実務・財務税務・法務は正答率50%未満、倫理・行動規範は70%未満で不合格。総得点は70〜80%程度が基準の想定。禁忌肢は一定数以上選ぶと不合格（数は非公表）。配点は非公表なので1問1点で数えている。" })));
+
+  const st = h("div", { class: "card" }, h("h3", { text: "学習の記録" }));
+  for (const s of SUBJECTS) {
+    const qs = QUESTIONS.filter(q => q.subject === s);
+    const done = qs.filter(q => progress.answers[q.id]);
+    const ok = done.filter(q => progress.answers[q.id].ok);
+    st.append(meter(s, ok.length, qs.length, null, null, "解いた " + done.length + "/" + qs.length + "・前回正解 " + ok.length));
+  }
+  if (progress.mocks.length) {
+    const list = h("div", { class: "small muted" }, "模擬試験：" + progress.mocks.slice(-5).map(m => fmtDate(m.ts) + " " + m.total + "/60" + (m.kinki ? "（禁忌肢" + m.kinki + "）" : "")).join("、"));
+    st.append(list);
+  }
+  app.append(st);
+  app.append(h("p", { class: "small muted", text: META.disclaimer }));
+}
+function meter(label, val, max, floor, target, right) {
+  const w = max ? Math.min(100, val * 100 / max) : 0;
+  const tr = h("div", { class: "track" }, h("div", { class: "fill" + (floor !== null && val < floor ? " ng" : ""), style: "width:" + w + "%" }));
+  if (target !== null) tr.append(h("div", { class: "target", style: "left:calc(" + (target * 100 / max) + "% - 1px)" }));
+  if (floor !== null) tr.append(h("div", { class: "floor", style: "left:calc(" + (floor * 100 / max) + "% - 1px)" }));
+  return h("div", { class: "meter" }, h("div", { class: "lab" }, h("span", null, subjChip(label)), h("span", { class: "muted", text: right })), tr);
+}
+
+/* ---------- 模擬試験 ---------- */
+function mockQuestions() { return QUESTIONS.filter(q => q.mock).sort((a, b) => a.no - b.no); }
+function startExam() {
+  const qs = mockQuestions();
+  const t = now();
+  lsSet(LS_EXAM, { startedAt: t, deadline: t + EXAM_SEC * 1000, qids: qs.map(q => q.id), sig: Object.fromEntries(qs.map(q => [q.id, q.sig])), ans: {}, flags: {}, idx: 0, submitted: false, confirm: false });
+  go("exam");
+}
+function viewExam(app) {
+  const ex = lsGet(LS_EXAM);
+  if (!ex || ex.submitted) { go("home"); return; }
+  if (ex.deadline <= now()) { submitExam(ex, true); return; }
+  const qid = ex.qids[ex.idx];
+  const q = QMAP[qid];
+  startTimer(ex);
+  const answered = Object.keys(ex.ans).length;
+  if (ex.grid) {
+    const grid = h("div", { class: "grid60" });
+    ex.qids.forEach((id, i) => {
+      const cls = [ex.ans[id] ? "done" : "", ex.flags[id] ? "flag" : "", i === ex.idx ? "cur" : ""].join(" ").trim();
+      grid.append(h("button", { type: "button", class: cls, "aria-label": "問" + (i + 1), onclick: () => { ex.idx = i; ex.grid = false; lsSet(LS_EXAM, ex); render(); }, text: String(i + 1) }));
+    });
+    app.append(h("div", { class: "card" }, h("h3", { text: "問題一覧（解答済み " + answered + "/60）" }), h("p", { class: "small muted", text: "色付き＝解答済み、点＝見直し。番号を押すとその問題へ。" }), grid));
+    if (ex.confirm) {
+      app.append(h("div", { class: "card confirm" }, h("p", { text: "未解答が " + (60 - answered) + " 問あります。採点すると、この回の解答は変えられません。" }),
+        h("div", { class: "row" }, h("button", { class: "btn primary grow", type: "button", id: "do-submit", onclick: () => submitExam(lsGet(LS_EXAM), false), text: "採点する" }), h("button", { class: "btn grow", type: "button", onclick: () => { ex.confirm = false; lsSet(LS_EXAM, ex); render(); }, text: "まだ解く" }))));
+    } else {
+      app.append(h("button", { class: "btn danger block", type: "button", id: "ask-submit", onclick: () => { ex.confirm = true; lsSet(LS_EXAM, ex); render(); }, text: "解答を終えて採点する" }));
+    }
+    setBar([h("button", { class: "btn", type: "button", onclick: () => { ex.grid = false; lsSet(LS_EXAM, ex); render(); }, text: "問題に戻る" })]);
+    return;
+  }
+  app.append(questionCard(q, ex.idx + 1, ex.ans[qid] || 0, (c) => { ex.ans[qid] = c; lsSet(LS_EXAM, ex); render(); }, null));
+  app.append(h("div", { class: "row" },
+    h("button", { class: "btn grow", type: "button", id: "flag", "aria-pressed": String(!!ex.flags[qid]), onclick: () => { if (ex.flags[qid]) delete ex.flags[qid]; else ex.flags[qid] = true; lsSet(LS_EXAM, ex); render(); }, text: ex.flags[qid] ? "見直し印を外す" : "見直し印を付ける" })));
+  setBar([
+    h("button", { class: "btn", type: "button", disabled: ex.idx === 0, onclick: () => { ex.idx--; lsSet(LS_EXAM, ex); render(); }, text: "前へ" }),
+    h("button", { class: "btn", type: "button", onclick: () => { ex.grid = true; lsSet(LS_EXAM, ex); render(); }, text: "一覧 " + answered + "/60" }),
+    h("button", { class: "btn primary", type: "button", onclick: () => { if (ex.idx < 59) { ex.idx++; lsSet(LS_EXAM, ex); render(); } else { ex.grid = true; lsSet(LS_EXAM, ex); render(); } }, text: ex.idx < 59 ? "次へ" : "一覧へ" }),
+  ]);
+}
+function startTimer(ex) {
+  const el = document.getElementById("timer");
+  el.hidden = false;
+  const tick = () => {
+    const left = (ex.deadline - now()) / 1000;
+    el.textContent = fmtTime(left);
+    el.className = "timer" + (left <= 600 ? " low" : "");
+    if (left <= 0) { stopTimer(); submitExam(lsGet(LS_EXAM), true); }
+  };
+  tick();
+  timerHandle = setInterval(tick, 1000);
+}
+function stopTimer() { if (timerHandle) clearInterval(timerHandle); timerHandle = null; const el = document.getElementById("timer"); el.hidden = true; }
+function scoreSession(ex) {
+  const by = {}; for (const s of SUBJECTS) by[s] = 0;
+  let total = 0, kinki = 0; const kinkiQ = [];
+  ex.qids.forEach((id, i) => {
+    const q = QMAP[id]; const a = ex.ans[id] || 0;
+    if (a === q.answer) { by[q.subject]++; total++; }
+    if (a && q.kinki.includes(a)) { kinki++; kinkiQ.push(i + 1); }
+  });
+  return { by, total, kinki, kinkiQ };
+}
+function judge(sc) {
+  const floorsOk = SUBJECTS.every(s => sc.by[s] >= FLOOR[s]);
+  if (!floorsOk) return { cls: "fail", text: "不合格圏（科目別の最低線を割った科目がある）" };
+  if (sc.kinki > 0) return { cls: "fail", text: "要注意（禁忌肢を選んだ。何個で不合格かは非公表）" };
+  if (sc.total >= 48) return { cls: "pass", text: "合格圏（想定ラインの上限80%以上）" };
+  if (sc.total >= 42) return { cls: "edge", text: "当落線上（想定ライン70〜80%の中）" };
+  return { cls: "fail", text: "不合格圏（総得点が70%未満）" };
+}
+function submitExam(ex, timeUp) {
+  if (!ex || ex.submitted) { go("result"); return; }
+  ex.submitted = true; ex.finishedAt = now(); ex.timeUp = !!timeUp; ex.grid = false; ex.confirm = false;
+  const sc = scoreSession(ex);
+  ex.score = sc;
+  lsSet(LS_EXAM, ex);
+  for (const id of ex.qids) if (ex.ans[id]) recordAnswer(id, ex.ans[id]);
+  progress.mocks.push({ ts: ex.finishedAt, total: sc.total, by: sc.by, kinki: sc.kinki, sec: Math.round((ex.finishedAt - ex.startedAt) / 1000) });
+  progress.mocks = progress.mocks.slice(-30);
+  saveProgress();
+  go("result");
+}
+function viewResult(app) {
+  const ex = lsGet(LS_EXAM);
+  if (!ex || !ex.submitted) { go("home"); return; }
+  const sc = ex.score || scoreSession(ex);
+  const j = judge(sc);
+  app.append(h("div", { class: "card" },
+    h("div", { class: "row" }, h("span", { class: "big", text: sc.total }), h("span", { text: "/ 60 問（" + pct(sc.total, 60) + "%）" })),
+    h("div", null, h("span", { class: "status " + j.cls, text: j.text })),
+    h("p", { class: "small muted", text: (ex.timeUp ? "時間切れで採点。" : "") + "所要 " + fmtTime((ex.finishedAt - ex.startedAt) / 1000) + "。参考の判定で、本番の合否は試験委員会が得点状況を見て決める。" })
+  ));
+  const m = h("div", { class: "card" }, h("h3", { text: "科目別（黒線＝最低線、灰線＝目標）" }));
+  for (const s of SUBJECTS) m.append(meter(s, sc.by[s], COUNT[s], FLOOR[s], TARGET[s], sc.by[s] + "/" + COUNT[s] + "（最低 " + FLOOR[s] + "）"));
+  app.append(m);
+  app.append(h("div", { class: "card" }, h("h3", { text: "禁忌肢" }),
+    sc.kinki ? h("div", { class: "kinki-note", text: "禁忌肢相当の肢を " + sc.kinki + " 個選んだ（問" + sc.kinkiQ.join("・問") + "）。本番ではこれだけで不合格になり得る。" }) : h("p", { text: "禁忌肢相当の肢は選んでいない。" })));
+  const list = h("div", { class: "card" }, h("h3", { text: "解答と解説" }));
+  const grid = h("div", { class: "grid60" });
+  ex.qids.forEach((id, i) => { const q = QMAP[id]; const a = ex.ans[id] || 0; grid.append(h("button", { type: "button", class: a === q.answer ? "right" : "wrong", onclick: () => { const d = document.getElementById("qa-" + id); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); } }, text: String(i + 1) })); });
+  list.append(grid);
+  ex.qids.forEach((id, i) => {
+    const q = QMAP[id]; const a = ex.ans[id] || 0; const ok = a === q.answer;
+    list.append(h("details", { class: "qa", id: "qa-" + id },
+      h("summary", null, h("span", { class: ok ? "mark-ok" : "mark-ng", text: ok ? "正" : "誤" }), h("span", { class: "qno", text: "問" + (i + 1) }), subjChip(q.subject), h("span", { class: "small muted", text: "あなた " + (a ? MARKS[a - 1] : "未解答") + "／正解 " + MARKS[q.answer - 1] })),
+      reviewBody(q, a)));
+  });
+  app.append(list);
+  setBar([
+    h("button", { class: "btn", type: "button", onclick: () => go("home"), text: "ホーム" }),
+    h("button", { class: "btn primary", type: "button", onclick: () => { startPractice(ex.qids.filter(id => (ex.ans[id] || 0) !== QMAP[id].answer), "この回の間違い"); }, text: "間違い直し" }),
+  ]);
+}
+function reviewBody(q, a) {
+  const box = h("div", { class: "card", style: "border:none;padding:10px 0 4px" });
+  box.append(h("p", { class: "stem", text: q.stem }));
+  const opts = h("div", { class: "opts" });
+  q.options.forEach((o, i) => {
+    const n = i + 1;
+    const cls = "opt" + (n === q.answer ? " right" : (n === a ? " wrong" : ""));
+    opts.append(h("div", { class: cls }, h("span", { class: "mk", text: MARKS[i] }), h("span", null, o, n === q.answer ? h("span", { class: "tag c", text: "正解" }) : null, q.kinki.includes(n) ? h("span", { class: "tag k", text: "禁忌肢相当" }) : null)));
+  });
+  box.append(opts);
+  box.append(h("p", { class: "exp", text: q.exp }));
+  if (q.src && q.src.length) box.append(h("p", { class: "src", text: "出典：" + q.src.join("／") }));
+  return box;
+}
+function questionCard(q, no, picked, onPick, reveal) {
+  const card = h("div", { class: "card" });
+  card.append(h("div", { class: "qhead" }, h("span", { class: "qno", text: no ? "問" + no : "" }), subjChip(q.subject), q.sub ? h("span", { class: "small muted", text: q.sub }) : null, h("span", { class: "small muted", text: q.chuu })));
+  card.append(h("p", { class: "stem", text: q.stem }));
+  const opts = h("div", { class: "opts", role: "group", "aria-label": "選択肢" });
+  q.options.forEach((o, i) => {
+    const n = i + 1;
+    let cls = "opt";
+    if (reveal) { if (n === q.answer) cls += " right"; else if (n === picked) cls += " wrong"; }
+    const b = h("button", { type: "button", class: cls, id: "opt-" + n, "aria-pressed": String(picked === n), onclick: reveal ? null : () => onPick(n) },
+      h("span", { class: "mk", text: MARKS[i] }),
+      h("span", null, o, reveal && n === q.answer ? h("span", { class: "tag c", text: "正解" }) : null, reveal && q.kinki.includes(n) ? h("span", { class: "tag k", text: "禁忌肢相当" }) : null));
+    if (reveal) b.setAttribute("aria-disabled", "true");
+    opts.append(b);
+  });
+  card.append(opts);
+  return card;
+}
+
+/* ---------- 科目別・間違い直し ---------- */
+let practice = lsGet(LS_PRAC);
+function startPractice(qids, label) {
+  if (!qids.length) { go("review"); return; }
+  practice = { label, qids, idx: 0, picked: 0, ok: 0, done: 0 };
+  lsSet(LS_PRAC, practice);
+  if (location.hash === "#practice") render(); else go("practice");
+}
+function viewPractice(app) {
+  if (!practice || !practice.qids || !practice.qids.length) {
+    app.append(h("h2", { class: "sec", text: "科目別に解く" }));
+    const grid = h("div", { class: "menu" });
+    const all = QUESTIONS;
+    grid.append(h("button", { class: "btn primary wide", type: "button", onclick: () => startPractice(shuffle(all.map(q => q.id)), "全科目"), text: "全科目をまぜて（" + all.length + "問）" }));
+    for (const s of SUBJECTS) {
+      const qs = all.filter(q => q.subject === s);
+      const fresh = qs.filter(q => !progress.answers[q.id]);
+      grid.append(h("button", { class: "btn", type: "button", onclick: () => startPractice(qs.map(q => q.id), s) }, s, h("span", { text: qs.length + "問・未回答 " + fresh.length })));
+    }
+    app.append(grid);
+    app.append(h("p", { class: "small muted", text: "模擬試験60問に予備問題を足した全問から出す。答えるとすぐ正誤と解説が出る。" }));
+    return;
+  }
+  const qid = practice.qids[practice.idx];
+  const q = QMAP[qid];
+  if (!q) { practice = null; lsDel(LS_PRAC); render(); return; }
+  app.append(h("div", { class: "row" }, h("span", { class: "small muted grow", text: practice.label + "　" + (practice.idx + 1) + "/" + practice.qids.length }), h("span", { class: "small muted", text: "正解 " + practice.ok + "/" + practice.done })));
+  const reveal = !!practice.picked;
+  app.append(questionCard(q, null, practice.picked, (n) => {
+    practice.picked = n; practice.done++; if (n === q.answer) practice.ok++;
+    recordAnswer(qid, n); saveProgress(); lsSet(LS_PRAC, practice); render();
+  }, reveal));
+  if (reveal) {
+    const ok = practice.picked === q.answer;
+    const fb = h("div", { class: "card" }, h("p", { class: "verdict " + (ok ? "ok" : "ng"), text: ok ? "正解" : "不正解（正解は " + MARKS[q.answer - 1] + "）" }));
+    if (q.kinki.includes(practice.picked)) fb.append(h("div", { class: "kinki-note", text: "選んだ肢は禁忌肢相当。本番で選ぶと点数に関係なく不合格になり得る。" }));
+    fb.append(h("p", { class: "exp", text: q.exp }));
+    if (q.src && q.src.length) fb.append(h("p", { class: "src", text: "出典：" + q.src.join("／") }));
+    app.append(fb);
+  }
+  const last = practice.idx >= practice.qids.length - 1;
+  setBar([
+    h("button", { class: "btn", type: "button", onclick: () => { practice = null; lsDel(LS_PRAC); go("home"); }, text: "やめる" }),
+    h("button", { class: "btn primary", type: "button", disabled: !reveal, onclick: () => { if (last) { const r = practice; practice = null; lsDel(LS_PRAC); finishPractice(r); } else { practice.idx++; practice.picked = 0; lsSet(LS_PRAC, practice); render(); } }, text: last ? "結果を見る" : "次の問題" }),
+  ]);
+}
+let lastPracticeResult = null;
+function finishPractice(r) { lastPracticeResult = r; go("review"); }
+function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+/* ---------- 間違えた問題 ---------- */
+function wrongList() { return QUESTIONS.filter(q => progress.answers[q.id] && !progress.answers[q.id].ok); }
+function viewReview(app) {
+  if (lastPracticeResult) {
+    const r = lastPracticeResult; lastPracticeResult = null;
+    app.append(h("div", { class: "card" }, h("h3", { text: r.label + " の結果" }), h("p", null, h("span", { class: "big", text: r.ok }), " / " + r.done + " 問正解")));
+  }
+  const ws = wrongList();
+  app.append(h("h2", { class: "sec", text: "間違えた問題（" + ws.length + "問）" }));
+  if (!ws.length) { app.append(h("div", { class: "card" }, h("p", { text: "直近の解答で間違えている問題はない。" }), h("button", { class: "btn primary", type: "button", onclick: () => { practice = null; lsDel(LS_PRAC); go("practice"); }, text: "科目別に解く" }))); return; }
+  app.append(h("button", { class: "btn primary block", type: "button", onclick: () => startPractice(shuffle(ws.map(q => q.id)), "間違えた問題"), text: "まとめて解き直す" }));
+  for (const s of SUBJECTS) {
+    const qs = ws.filter(q => q.subject === s);
+    if (!qs.length) continue;
+    const c = h("div", { class: "card" }, h("div", { class: "row" }, subjChip(s), h("span", { class: "small muted", text: qs.length + "問" })));
+    for (const q of qs) {
+      const a = progress.answers[q.id];
+      c.append(h("details", { class: "qa" }, h("summary", null, h("span", { class: "mark-ng", text: a.k ? "禁" : "誤" }), h("span", { class: "small", text: (q.no ? "問" + q.no + " " : "予備 ") + q.chuu })), reviewBody(q, a.sig === q.sig ? a.last : 0)));
+    }
+    app.append(c);
+  }
+}
+
+/* ---------- 倫理48条 ---------- */
+let cardFilter = "all", cardShow = false;
+function viewCards(app) {
+  app.append(h("h2", { class: "sec", text: "倫理・行動規範48条" }));
+  app.append(h("p", { class: "small muted", text: "スキルマップ（中小企業庁、2025年4月）p.10〜13「倫理・行動規範（条文初期案）」の要点。番号を見て中身を言えるか試し、押して確かめる。仲介者だけの規範は #14〜18 と #44。" }));
+  const seg = h("div", { class: "seg" },
+    h("button", { type: "button", "aria-pressed": String(cardFilter === "all"), onclick: () => { cardFilter = "all"; render(); }, text: "全部" }),
+    h("button", { type: "button", "aria-pressed": String(cardFilter === "todo"), onclick: () => { cardFilter = "todo"; render(); }, text: "まだ覚えていない" }),
+    h("button", { type: "button", "aria-pressed": String(cardShow), onclick: () => { cardShow = !cardShow; render(); }, text: cardShow ? "要点を隠す" : "要点をすべて表示" }));
+  app.append(seg);
+  let group = "";
+  let box = null;
+  for (const e of ETHICS) {
+    const [n, big, sm, body] = e;
+    const known = progress.cards[n] && progress.cards[n].ok;
+    if (cardFilter === "todo" && known) continue;
+    if (big !== group) { group = big; box = h("div", { class: "card" }, h("h3", { text: big })); app.append(box); }
+    const txt = h("p", { class: "body" + (cardShow ? "" : " hidden-text"), text: body, tabindex: "0", role: "button", "aria-label": "#" + n + " の要点を表示" });
+    const reveal = () => { txt.classList.remove("hidden-text"); txt.removeAttribute("role"); };
+    txt.addEventListener("click", reveal);
+    txt.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); reveal(); } });
+    box.append(h("div", { class: "ecard" },
+      h("div", { class: "row" }, h("span", { class: "no", text: "#" + n }), h("span", { class: "small muted grow", text: sm }),
+        h("button", { class: "seg-btn btn", type: "button", style: "min-height:36px;padding:4px 10px;font-size:13px", "aria-pressed": String(!!known), onclick: () => { progress.cards[n] = { ok: !known, ts: now() }; saveProgress(); render(); }, text: known ? "覚えた ✓" : "覚えた" })),
+      txt));
+  }
+}
+
+/* ---------- 合格対策 ---------- */
+function linkify(text) {
+  const out = [];
+  const re = /https:\/\/[^\s、。（）()「」]+/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(h("a", { href: m[0], target: "_blank", rel: "noopener", text: m[0] }));
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+function viewGuide(app) {
+  const g = h("div", { class: "guide", style: "display:grid;gap:14px" });
+  for (const sec of GUIDE) {
+    const c = h("div", { class: "card" }, h("h3", { text: sec.title }));
+    for (const b of sec.blocks) {
+      if (b.h) c.append(h("h4", { class: "gh", text: b.h }));
+      if (b.p) c.append(h("p", null, linkify(b.p)));
+      if (b.ul) c.append(h("ul", null, b.ul.map(t => h("li", null, linkify(t)))));
+      if (b.table) {
+        const t = h("table", { class: "tbl" }, h("thead", null, h("tr", null, b.table.head.map(x => h("th", { text: x })))), h("tbody", null, b.table.rows.map(r => h("tr", null, r.map(x => h("td", { text: x }))))));
+        c.append(h("div", { class: "scroll" }, t));
+      }
+      if (b.links) c.append(h("ul", null, b.links.map(l => h("li", { class: "small" }, l.text + " ", h("a", { href: l.url, target: "_blank", rel: "noopener", text: l.url })))));
+    }
+    g.append(c);
+  }
+  app.append(g);
+}
+
+/* ---------- 起動 ---------- */
+async function loadQuestions() {
+  loadError = "";
+  try {
+    const r = await fetch("questions.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const arr = await r.json();
+    QUESTIONS = arr;
+    QMAP = Object.fromEntries(arr.map(q => [q.id, q]));
+    reconcileSaved();
+  } catch (e) {
+    loadError = "通信を確かめて、もう一度読み込んでください（" + (e && e.message ? e.message : "不明なエラー") + "）。";
+  }
+  render();
+}
+/* 問題を直して肢の並び・文言が変わったとき、前の版で選んだ番号を今の肢に当てはめない */
+function reconcileSaved() {
+  const ex = lsGet(LS_EXAM);
+  if (!ex) return;
+  const ids = Object.keys(ex.ans || {});
+  const stale = ids.filter(id => !QMAP[id] || !ex.sig || ex.sig[id] !== QMAP[id].sig);
+  if (!stale.length && ex.sig) return;
+  if (ex.submitted || !ex.sig) {
+    lsDel(LS_EXAM);
+    if (ids.length) savedNotice = "問題を更新したため、更新前に解いた模擬試験の途中経過と結果の画面を消した（得点の記録は残っている）。";
+    return;
+  }
+  for (const id of stale) delete ex.ans[id];
+  lsSet(LS_EXAM, ex);
+  savedNotice = "問題を更新したため、模擬試験の途中経過のうち " + stale.length + "問の解答を消した。解き直してください。";
+}
+function boot() {
+  render();
+  loadQuestions();
+  initCloud();
+}
+try {
+  const hot = window.claude && window.claude.hot;
+  if (hot && typeof hot.ready === "function") hot.ready(() => boot()); else boot();
+} catch (e) { boot(); }
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () {}); }
+</script>
+</body>
+</html>
