@@ -1,5 +1,5 @@
 // 一度開いたら電波がなくても動くように、ページと問題を端末に保存する（版が変わると入れ替える）
-const VERSION = "mna-kentei-app-911079e0e4f9";
+const VERSION = "mna-kentei-app-75c007a084fe";
 const CORE = ["./", "index.html", "questions.json", "manifest.webmanifest",
   "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 
